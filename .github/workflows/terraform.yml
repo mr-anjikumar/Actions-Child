@@ -1,0 +1,29 @@
+name: tf
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+jobs:
+  tf:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Checkout repository
+        run: |
+            ls -la
+            pwd
+
+      - name: Terraform init
+        run: terraform init
+
+      - name: plan
+        run: terraform plan
+
+      - name: Apply
+        run: terraform apply -auto-approve
